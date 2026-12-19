@@ -6,17 +6,16 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#D32F2F"
-    },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.aarjoo.surakshax"
+      "bundleIdentifier": "com.ishita.surakshax",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "SurakshaX turns speech into text on your phone to recognise your code phrases.",
+        "NSMicrophoneUsageDescription": "SurakshaX listens for your distress words and code phrases to start an SOS hands-free."
+      }
     },
     "android": {
-      "package": "com.aarjoo.surakshax",
+      "package": "com.ishita.surakshax",
       "adaptiveIcon": {
         "backgroundColor": "#D32F2F",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -30,7 +29,13 @@
         "CALL_PHONE",
         "SEND_SMS",
         "VIBRATE",
-        "INTERNET"
+        "INTERNET",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
       ],
       "versionCode": 21
     },
@@ -38,6 +43,14 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#D32F2F"
+        }
+      ],
       [
         "expo-audio",
         {
@@ -80,7 +93,14 @@
           "motionPermission": "SurakshaX uses motion to detect a phone shake or sudden running and start an SOS."
         }
       ],
-      "expo-font"
-    ]
+      "expo-font",
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d1bfb8ff-ade9-4a02-bd07-f66d8b2ba258"
+      }
+    },
+    "owner": "ishitaagrawal"
   }
 }
